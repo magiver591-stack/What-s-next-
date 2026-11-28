@@ -60,13 +60,28 @@
   .stat { display: inline-block; margin-right: 24px; } .stat b { display: block; font-size: 22px; color: var(--cyan); }
   .err { color: var(--red); font-size: 13px; margin-top: 8px; }
   .disclaimer { font-size: 11px; color: var(--muted); margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  #consent { position: fixed; inset: 0; z-index: 50; background: rgba(5,7,13,.97); display: none; overflow-y: auto; padding: 24px 16px; }
+  #consent.show { display: block; }
+  #consent .doc { max-width: 720px; margin: 0 auto; }
+  #consent .body { white-space: pre-wrap; line-height: 1.55; font-size: 15px; }
+  #consent .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 15px; cursor: pointer; }
+  #consent .check input { width: 20px; height: 20px; accent-color: var(--cyan); margin-top: 2px; }
+  #consent .btn:disabled { opacity: .35; cursor: not-allowed; }
 </style>
 </head>
 <body>
+<div id="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title"><div class="doc card">
+  <div class="muted small" id="consent-step"></div>
+  <h2 id="consent-title"></h2>
+  <div class="body" id="consent-body"></div>
+  <label class="check"><input type="checkbox" id="consent-check"> <span id="consent-label"></span></label>
+  <button class="btn" id="consent-continue" disabled>Continue</button>
+</div></div>
 <header>
   <h1>What's Next</h1>
   <span class="tag">Understand the pattern · Explore the possibilities · Anticipate the future</span>
   <span class="tag" id="engine"></span>
+  <a class="tag" href="/app/" style="color:var(--cyan)">Open the V2 app →</a>
 </header>
 <nav>
   <button data-tab="predict" class="active">Make a Prediction</button>
@@ -314,7 +329,41 @@ window.record = async id => {
   } catch (e) { alert(e.message); }
 };
 
-init().catch(e => { document.body.insertAdjacentHTML("beforeend", `<p class="err" style="padding:32px">Could not reach the API: ${esc(e.message)}</p>`); });
+
+// ---- Consent gate: legal screens served verbatim by /api/legal --------------
+function clientId() {
+  let id = localStorage.getItem("wn_client_id");
+  if (!id) { id = "c-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); localStorage.setItem("wn_client_id", id); }
+  return id;
+}
+async function gate() {
+  const docs = await api("/api/legal");
+  const local = JSON.parse(localStorage.getItem("wn_consents") || "{}");
+  const pending = docs.filter(d => !(local[d.id] && local[d.id].version === d.version && local[d.id].sha256 === d.sha256));
+  if (!pending.length) return;
+  const box = $("consent"); box.classList.add("show");
+  for (const [i, d] of pending.entries()) {
+    await new Promise(resolve => {
+      $("consent-step").textContent = `Step ${i + 1} of ${pending.length} · version ${d.version}`;
+      $("consent-title").textContent = "Before you continue";
+      $("consent-body").textContent = d.body;          // verbatim text, no HTML interpretation
+      $("consent-label").textContent = d.checkbox_label;
+      const cb = $("consent-check"), btn = $("consent-continue");
+      cb.checked = false; btn.disabled = true;
+      cb.onchange = () => { btn.disabled = !cb.checked; };
+      btn.onclick = async () => {
+        if (!cb.checked) return;
+        btn.disabled = true;
+        const rec = await api("/api/legal/accept", { method: "POST", body: JSON.stringify({ client_id: clientId(), document: d.id, version: d.version }) });
+        local[d.id] = { version: d.version, sha256: d.sha256, accepted_at: rec.accepted_at };
+        localStorage.setItem("wn_consents", JSON.stringify(local));
+        resolve();
+      };
+    });
+  }
+  box.classList.remove("show");
+}
+gate().then(init).catch(e => { document.body.insertAdjacentHTML("beforeend", `<p class="err" style="padding:32px">Could not reach the API: ${esc(e.message)}</p>`); });
 </script>
 </body>
 </html>

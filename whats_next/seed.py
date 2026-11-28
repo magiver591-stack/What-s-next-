@@ -6,6 +6,7 @@ from .config import get_settings
 from .db import Database
 from .engines.character import CharacterRepository
 from .schemas import CharacterIn, Relationship, Resources, Traits
+from .v2.profiles import BehaviorProfile
 
 SAMPLES: list[CharacterIn] = [
     CharacterIn(
@@ -27,6 +28,7 @@ SAMPLES: list[CharacterIn] = [
         known_patterns=["confronts people who doubt her"],
         previous_decisions=["quit a stable job on impulse for a risky gig"],
         relationships=[Relationship(name="Theo Marsh", type="friend", closeness=0.7)],
+        behavior_profile=BehaviorProfile(primary="driver", secondary="influencer"),
     ),
     CharacterIn(
         name="Theo Marsh",
@@ -47,6 +49,7 @@ SAMPLES: list[CharacterIn] = [
         known_patterns=["asks his sister for advice before big decisions"],
         previous_decisions=["turned down a risky investment after comparing options"],
         relationships=[Relationship(name="Nova Reyes", type="friend", closeness=0.7)],
+        behavior_profile=BehaviorProfile(primary="analyzer", secondary="stabilizer"),
     ),
     CharacterIn(
         name="Ash",

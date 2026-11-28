@@ -12,6 +12,8 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .v2.profiles import BehaviorProfile
+
 Unit = Optional[float]
 
 
@@ -78,6 +80,10 @@ class CharacterIn(BaseModel):
     previous_decisions: list[str] = Field(default_factory=list)
     relationships: list[Relationship] = Field(default_factory=list)
     notes: Optional[str] = Field(default=None, max_length=4000)
+    behavior_profile: BehaviorProfile = Field(
+        default_factory=BehaviorProfile,
+        description="V2: primary + secondary behavioral profile (soft influence; 'unknown' contributes nothing)",
+    )
 
 
 class OutcomeMemory(BaseModel):

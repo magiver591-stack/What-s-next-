@@ -1,0 +1,304 @@
+{
+  "dataset": "history-loop-seed",
+  "version": "0.1.0",
+  "status": "SMALL SEED SAMPLE - NOT REPRESENTATIVE",
+  "notes": [
+    "A small, hand-curated set of well-documented real cases for the History Loop engine.",
+    "Each case is summarized as an ORDERED list of stage tags that preceded its outcome. The tagging is an editorial simplification by the What's Next maintainers, not a claim made by the source.",
+    "Contradictory cases are included on purpose: similar sequences that ended differently.",
+    "Frequencies computed from this sample are NOT measured base rates of the world. They are labeled experimental everywhere in the app.",
+    "Sources are public reference pages (mostly Wikipedia). Verify details there before relying on them."
+  ],
+  "cases": [
+    {
+      "id": "kodak_digital",
+      "title": "Kodak and digital photography",
+      "category": "business",
+      "period": "1975-2012",
+      "stages": ["market_leadership", "disruptive_technology_emerges", "core_business_protected", "revenue_decline", "financial_crisis"],
+      "outcome": "declines_or_fails",
+      "summary": "A Kodak engineer (Steven Sasson) built an early handheld digital camera prototype in 1975, yet the company stayed centred on film; it filed for Chapter 11 bankruptcy protection in January 2012.",
+      "sources": [{"title": "Kodak - Wikipedia", "url": "https://en.wikipedia.org/wiki/Kodak"}],
+      "contrasts_with": ["fujifilm_diversification"]
+    },
+    {
+      "id": "fujifilm_diversification",
+      "title": "Fujifilm diversifies beyond film",
+      "category": "business",
+      "period": "2000s-2010s",
+      "stages": ["market_leadership", "disruptive_technology_emerges", "adapts_to_disruption", "strategic_refocus"],
+      "outcome": "thrives",
+      "summary": "Facing the same collapse of photographic film, Fujifilm expanded into areas such as medical imaging, materials, and cosmetics and continued operating as a large company.",
+      "sources": [{"title": "Fujifilm - Wikipedia", "url": "https://en.wikipedia.org/wiki/Fujifilm"}],
+      "contrasts_with": ["kodak_digital"]
+    },
+    {
+      "id": "blockbuster_streaming",
+      "title": "Blockbuster and mail-order / streaming rental",
+      "category": "business",
+      "period": "2000-2010",
+      "stages": ["market_leadership", "disruptive_technology_emerges", "core_business_protected", "revenue_decline", "financial_crisis"],
+      "outcome": "declines_or_fails",
+      "summary": "The dominant video-rental chain kept its store-based model while DVD-by-mail and streaming rivals grew; it filed for bankruptcy in 2010.",
+      "sources": [{"title": "Blockbuster LLC - Wikipedia", "url": "https://en.wikipedia.org/wiki/Blockbuster_LLC"}],
+      "contrasts_with": ["netflix_streaming_pivot"]
+    },
+    {
+      "id": "netflix_streaming_pivot",
+      "title": "Netflix moves from DVD-by-mail to streaming",
+      "category": "business",
+      "period": "1998-2010s",
+      "stages": ["rapid_growth", "market_leadership", "disruptive_technology_emerges", "adapts_to_disruption", "public_scrutiny", "strategic_refocus"],
+      "outcome": "thrives",
+      "summary": "Netflix began as a DVD-by-mail service (1998), launched streaming in 2007 even though it cannibalized its own business, weathered the 2011 Qwikster backlash, and grew into a major streaming service.",
+      "sources": [{"title": "Netflix - Wikipedia", "url": "https://en.wikipedia.org/wiki/Netflix"}],
+      "contrasts_with": ["blockbuster_streaming"]
+    },
+    {
+      "id": "nokia_smartphones",
+      "title": "Nokia's phone business and the smartphone shift",
+      "category": "business",
+      "period": "2007-2014",
+      "stages": ["market_leadership", "disruptive_technology_emerges", "core_business_protected", "revenue_decline", "leadership_change", "strategic_refocus"],
+      "outcome": "declines_or_fails",
+      "summary": "The world's largest phone maker relied on Symbian as touch smartphones rose; a new CEO switched to a Microsoft partnership, but market struggles continued and the handset business was sold to Microsoft. A leadership change plus refocus did NOT produce recovery here.",
+      "sources": [{"title": "Nokia - Wikipedia", "url": "https://en.wikipedia.org/wiki/Nokia"}],
+      "contrasts_with": ["ibm_gerstner", "lego_turnaround"]
+    },
+    {
+      "id": "ibm_gerstner",
+      "title": "IBM's early-1990s crisis and turnaround",
+      "category": "business",
+      "period": "late 1980s-1990s",
+      "stages": ["market_leadership", "disruptive_technology_emerges", "core_business_protected", "revenue_decline", "financial_crisis", "leadership_change", "strategic_refocus"],
+      "outcome": "recovers",
+      "summary": "The mainframe-centric company struggled to adapt to the PC era, losing more than $8 billion in 1993; it hired outsider Louis Gerstner as CEO in April 1993 and recovered.",
+      "sources": [{"title": "History of IBM - Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_IBM"}],
+      "contrasts_with": ["nokia_smartphones", "kodak_digital"]
+    },
+    {
+      "id": "apple_1997",
+      "title": "Apple's 1990s decline and the return of Steve Jobs",
+      "category": "business",
+      "period": "1985-late 1990s",
+      "stages": ["rapid_growth", "leadership_change", "overextension", "revenue_decline", "financial_crisis", "leadership_change", "external_rescue", "strategic_refocus"],
+      "outcome": "recovers",
+      "summary": "After sluggish sales and low market share in the 1990s, Apple bought NeXT and Steve Jobs (ousted in 1985) returned in 1997; with outside investment from Microsoft and a narrowed product line, the company recovered.",
+      "sources": [{"title": "History of Apple Inc. - Wikipedia", "url": "https://en.wikipedia.org/wiki/History_of_Apple_Inc."}],
+      "contrasts_with": ["nokia_smartphones"]
+    },
+    {
+      "id": "lego_turnaround",
+      "title": "The LEGO Group's 2003-2004 crisis",
+      "category": "business",
+      "period": "late 1990s-2000s",
+      "stages": ["market_leadership", "overextension", "revenue_decline", "financial_crisis", "leadership_change", "strategic_refocus"],
+      "outcome": "recovers",
+      "summary": "After diversifying widely, LEGO reported a 2004 net loss of about DKK 1.9 billion; the owner-president stepped down in 2004, new management refocused the company, and it recovered.",
+      "sources": [{"title": "The Lego Group - Wikipedia", "url": "https://en.wikipedia.org/wiki/The_Lego_Group"}],
+      "contrasts_with": ["toys_r_us"]
+    },
+    {
+      "id": "marvel_bankruptcy",
+      "title": "Marvel's 1990s bankruptcy and film-led recovery",
+      "category": "business",
+      "period": "1990s-2000s",
+      "stages": ["rapid_growth", "overextension", "financial_crisis", "leadership_change", "strategic_refocus"],
+      "outcome": "recovers",
+      "summary": "Marvel went bankrupt after the 1990s comics boom collapsed, merged with Toy Biz in 1998 under new ownership, and later rebuilt around its film business.",
+      "sources": [{"title": "Marvel Entertainment - Wikipedia", "url": "https://en.wikipedia.org/wiki/Marvel_Entertainment"}],
+      "contrasts_with": ["lehman_brothers"]
+    },
+    {
+      "id": "enron",
+      "title": "Enron",
+      "category": "business",
+      "period": "1990s-2001",
+      "stages": ["rapid_growth", "hidden_risk_or_misconduct", "public_scrutiny", "financial_crisis"],
+      "outcome": "declines_or_fails",
+      "summary": "Rapid growth concealed accounting fraud; once scrutiny exposed it, the company collapsed into bankruptcy in late 2001.",
+      "sources": [{"title": "Enron scandal - Wikipedia", "url": "https://en.wikipedia.org/wiki/Enron_scandal"}],
+      "contrasts_with": ["netflix_streaming_pivot"]
+    },
+    {
+      "id": "theranos",
+      "title": "Theranos",
+      "category": "business",
+      "period": "2003-2018",
+      "stages": ["rapid_growth", "hidden_risk_or_misconduct", "public_scrutiny"],
+      "outcome": "declines_or_fails",
+      "summary": "A highly valued blood-testing startup whose technology did not work as claimed; after investigative reporting by The Wall Street Journal, it dissolved in 2018.",
+      "sources": [{"title": "Theranos - Wikipedia", "url": "https://en.wikipedia.org/wiki/Theranos"}],
+      "contrasts_with": []
+    },
+    {
+      "id": "lehman_brothers",
+      "title": "Lehman Brothers, 2008",
+      "category": "business",
+      "period": "2000s-2008",
+      "stages": ["rapid_growth", "overextension", "financial_crisis", "rescue_fails"],
+      "outcome": "declines_or_fails",
+      "summary": "Heavy exposure to subprime mortgages; no rescue or buyer was arranged and the firm filed for bankruptcy on 15 September 2008.",
+      "sources": [{"title": "Bankruptcy of Lehman Brothers - Wikipedia", "url": "https://en.wikipedia.org/wiki/Bankruptcy_of_Lehman_Brothers"}],
+      "contrasts_with": ["chrysler_1979"]
+    },
+    {
+      "id": "chrysler_1979",
+      "title": "Chrysler's 1979 crisis and federal loan guarantees",
+      "category": "business",
+      "period": "1978-1980s",
+      "stages": ["revenue_decline", "financial_crisis", "leadership_change", "external_rescue", "strategic_refocus"],
+      "outcome": "recovers",
+      "summary": "In a financial crisis, Chrysler received up to $1.5 billion in federal loan guarantees (1979 Act); new CEO Lee Iacocca is credited with returning it to profitability in the 1980s.",
+      "sources": [
+        {"title": "Chrysler Corporation Loan Guarantee Act of 1979 - Wikipedia", "url": "https://en.wikipedia.org/wiki/Chrysler_Corporation_Loan_Guarantee_Act_of_1979"},
+        {"title": "Chrysler - Wikipedia", "url": "https://en.wikipedia.org/wiki/Chrysler"}
+      ],
+      "contrasts_with": ["lehman_brothers"]
+    },
+    {
+      "id": "toys_r_us",
+      "title": "Toys \"R\" Us",
+      "category": "business",
+      "period": "2005-2018",
+      "stages": ["market_leadership", "overextension", "disruptive_technology_emerges", "revenue_decline", "financial_crisis"],
+      "outcome": "declines_or_fails",
+      "summary": "A $6.6 billion leveraged buyout (2005) left heavy debt while online retail grew; it filed for Chapter 11 in September 2017 and began liquidating US stores in 2018.",
+      "sources": [{"title": "Toys \"R\" Us - Wikipedia", "url": "https://en.wikipedia.org/wiki/Toys_%22R%22_Us"}],
+      "contrasts_with": ["lego_turnaround"]
+    },
+    {
+      "id": "cuban_missile_crisis",
+      "title": "Cuban Missile Crisis, 1962",
+      "category": "conflict",
+      "period": "October 1962",
+      "stages": ["prolonged_tension", "provocation", "blockade", "ultimatum", "backchannel_communication", "mutual_concession"],
+      "outcome": "negotiated_resolution",
+      "summary": "A 13-day US-Soviet confrontation over missiles in Cuba; a naval quarantine and demands were followed by private contacts and mutual concessions, ending without war.",
+      "sources": [{"title": "Cuban Missile Crisis - Wikipedia", "url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"}],
+      "contrasts_with": ["july_crisis_1914", "six_day_war_1967"]
+    },
+    {
+      "id": "july_crisis_1914",
+      "title": "July Crisis, 1914",
+      "category": "conflict",
+      "period": "June-August 1914",
+      "stages": ["prolonged_tension", "provocation", "alliance_obligations_invoked", "ultimatum", "military_mobilization"],
+      "outcome": "escalation",
+      "summary": "The assassination of Archduke Franz Ferdinand set off interlocking diplomatic and military escalations, including an ultimatum and mobilizations, leading to World War I.",
+      "sources": [{"title": "July Crisis - Wikipedia", "url": "https://en.wikipedia.org/wiki/July_Crisis"}],
+      "contrasts_with": ["cuban_missile_crisis"]
+    },
+    {
+      "id": "munich_1938",
+      "title": "Munich Agreement, 1938",
+      "category": "conflict",
+      "period": "1938-1939",
+      "stages": ["prolonged_tension", "territorial_demand", "concession_by_one_side"],
+      "outcome": "escalation",
+      "summary": "Britain and France accepted Germany's annexation of the Sudetenland in September 1938; within a year Germany had occupied the rest of Czechoslovakia and invaded Poland.",
+      "sources": [{"title": "Munich Agreement - Wikipedia", "url": "https://en.wikipedia.org/wiki/Munich_Agreement"}],
+      "contrasts_with": ["fashoda_1898"]
+    },
+    {
+      "id": "fashoda_1898",
+      "title": "Fashoda Incident, 1898",
+      "category": "conflict",
+      "period": "July-November 1898",
+      "stages": ["prolonged_tension", "territorial_demand", "military_standoff", "concession_by_one_side"],
+      "outcome": "negotiated_resolution",
+      "summary": "A British-French standoff over the Upper Nile brought the two to the verge of war; under heavy pressure the French withdrew and the dispute was settled without fighting.",
+      "sources": [{"title": "Fashoda Incident - Wikipedia", "url": "https://en.wikipedia.org/wiki/Fashoda_Incident"}],
+      "contrasts_with": ["munich_1938"]
+    },
+    {
+      "id": "camp_david_1978",
+      "title": "Camp David Accords, 1978",
+      "category": "conflict",
+      "period": "1973-1979",
+      "stages": ["armed_hostilities", "prolonged_tension", "third_party_mediation", "mutual_concession"],
+      "outcome": "negotiated_resolution",
+      "summary": "After twelve days of secret negotiations hosted by the US president, Egypt's Sadat and Israel's Begin signed the Camp David Accords on 17 September 1978.",
+      "sources": [{"title": "Camp David Accords - Wikipedia", "url": "https://en.wikipedia.org/wiki/Camp_David_Accords"}],
+      "contrasts_with": ["falklands_1982"]
+    },
+    {
+      "id": "falklands_1982",
+      "title": "Falklands War, 1982",
+      "category": "conflict",
+      "period": "April-June 1982",
+      "stages": ["prolonged_tension", "territorial_demand", "provocation", "third_party_mediation", "mediation_fails"],
+      "outcome": "escalation",
+      "summary": "Argentina invaded the Falkland Islands on 2 April 1982; US-led shuttle diplomacy failed and a ten-week war followed.",
+      "sources": [{"title": "Falklands War - Wikipedia", "url": "https://en.wikipedia.org/wiki/Falklands_War"}],
+      "contrasts_with": ["camp_david_1978"]
+    },
+    {
+      "id": "good_friday_1998",
+      "title": "Good Friday Agreement, 1998",
+      "category": "conflict",
+      "period": "1960s-1998",
+      "stages": ["prolonged_tension", "armed_hostilities", "ceasefire", "third_party_mediation", "mutual_concession"],
+      "outcome": "negotiated_resolution",
+      "summary": "After decades of conflict in Northern Ireland and paramilitary ceasefires, talks chaired by US envoy George Mitchell produced the 1998 agreement.",
+      "sources": [{"title": "Good Friday Agreement - Wikipedia", "url": "https://en.wikipedia.org/wiki/Good_Friday_Agreement"}],
+      "contrasts_with": []
+    },
+    {
+      "id": "korean_armistice_1953",
+      "title": "Korean War armistice, 1953",
+      "category": "conflict",
+      "period": "1950-1953",
+      "stages": ["armed_hostilities", "negotiations_drag_on", "ceasefire"],
+      "outcome": "stalemate",
+      "summary": "Armistice talks dragged on for two years before the 1953 armistice ended hostilities; no peace treaty followed.",
+      "sources": [{"title": "Korean Armistice Agreement - Wikipedia", "url": "https://en.wikipedia.org/wiki/Korean_Armistice_Agreement"}],
+      "contrasts_with": ["good_friday_1998"]
+    },
+    {
+      "id": "berlin_blockade_1948",
+      "title": "Berlin Blockade, 1948-1949",
+      "category": "conflict",
+      "period": "June 1948-May 1949",
+      "stages": ["prolonged_tension", "provocation", "blockade", "military_standoff"],
+      "outcome": "negotiated_resolution",
+      "summary": "The Soviet Union blocked Western land access to West Berlin; the Western Allies supplied the city by airlift instead of force, and the blockade ended on 12 May 1949.",
+      "sources": [{"title": "Berlin Blockade - Wikipedia", "url": "https://en.wikipedia.org/wiki/Berlin_Blockade"}],
+      "contrasts_with": ["six_day_war_1967"]
+    },
+    {
+      "id": "six_day_war_1967",
+      "title": "Six-Day War, 1967",
+      "category": "conflict",
+      "period": "May-June 1967",
+      "stages": ["prolonged_tension", "military_mobilization", "blockade", "alliance_obligations_invoked"],
+      "outcome": "escalation",
+      "summary": "Egypt closed the Straits of Tiran to Israeli shipping and signed a defense pact with Jordan on 30 May 1967; war broke out days later.",
+      "sources": [{"title": "Six-Day War - Wikipedia", "url": "https://en.wikipedia.org/wiki/Six-Day_War"}],
+      "contrasts_with": ["berlin_blockade_1948", "cuban_missile_crisis"]
+    }
+  ],
+  "research_notes": [
+    {
+      "id": "implementation_intentions",
+      "topic": "self_prediction",
+      "finding": "A meta-analysis found that forming specific if-then plans ('implementation intentions') was associated with better goal attainment than goal intentions alone.",
+      "source": {"title": "Gollwitzer & Sheeran (2006), Advances in Experimental Social Psychology 38", "url": "https://doi.org/10.1016/S0065-2601(06)38002-1"},
+      "use": "Context note in Predict Yourself only. Not a probability input."
+    },
+    {
+      "id": "habits_everyday_life",
+      "topic": "self_prediction",
+      "finding": "Diary studies found a large share of everyday behavior is repeated in the same context, i.e. habitual.",
+      "source": {"title": "Wood, Quinn & Kashy (2002), Journal of Personality and Social Psychology 83(6)", "url": "https://doi.org/10.1037/0022-3514.83.6.1281"},
+      "use": "Why past habits are weighted in Predict Yourself. Not a probability input."
+    },
+    {
+      "id": "marshmallow_replication",
+      "topic": "contradictory_evidence",
+      "finding": "A conceptual replication of the delay-of-gratification ('marshmallow') studies found much weaker links to later outcomes once background factors were controlled - a reminder that famous behavioral findings can shrink.",
+      "source": {"title": "Watts, Duncan & Quan (2018), Psychological Science 29(7)", "url": "https://doi.org/10.1177/0956797618761661"},
+      "use": "Caution note. Not a probability input."
+    }
+  ]
+}

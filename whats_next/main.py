@@ -9,6 +9,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from . import __version__
 from .config import ENGINE_VERSION, Settings, get_settings
@@ -31,8 +32,11 @@ from .schemas import (
     ScenarioIn,
 )
 from .seed import seed
+from .v2 import V2_ENGINE_VERSION
+from .v2.api import build_router
 
 STATIC = Path(__file__).parent / "static"
+FRONTEND_DIST = Path(__file__).resolve().parents[1] / "frontend" / "dist"
 
 
 def create_app(settings: Settings | None = None, llm: LLMProvider | None = None) -> FastAPI:
@@ -44,7 +48,7 @@ def create_app(settings: Settings | None = None, llm: LLMProvider | None = None)
     lab = AccuracyLab(db)
     provider = llm or get_provider(settings)
 
-    app = FastAPI(title="What's Next", version=__version__, description="Behavioral prediction engine (Phase 1 prototype)")
+    app = FastAPI(title="What's Next", version=__version__, description="Predictive intelligence lab (Phase 1 engine + V2 MVP)")
 
     @app.get("/", include_in_schema=False)
     def index() -> FileResponse:
@@ -52,7 +56,7 @@ def create_app(settings: Settings | None = None, llm: LLMProvider | None = None)
 
     @app.get("/api/health")
     def health() -> dict:
-        return {"status": "ok", "engine_version": ENGINE_VERSION}
+        return {"status": "ok", "engine_version": ENGINE_VERSION, "v2_engine_version": V2_ENGINE_VERSION}
 
     @app.get("/api/meta")
     def meta() -> dict:
@@ -164,6 +168,15 @@ def create_app(settings: Settings | None = None, llm: LLMProvider | None = None)
     @app.get("/api/accuracy")
     def accuracy() -> dict:
         return lab.stats()
+
+    # ---- V2 ---------------------------------------------------------------
+    router = build_router(db, characters, lab)
+    app.include_router(router)
+    app.state.v2 = router.svc  # type: ignore[attr-defined]
+
+    # Built React app (npm run build in frontend/) is served at /app when present.
+    if FRONTEND_DIST.is_dir():
+        app.mount("/app", StaticFiles(directory=FRONTEND_DIST, html=True), name="app")
 
     return app
 

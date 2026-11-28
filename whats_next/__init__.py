@@ -4,4 +4,4 @@ Not a chatbot wrapper. Predictions come from a transparent, rule-based scoring
 engine; an optional language model may only help with wording.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

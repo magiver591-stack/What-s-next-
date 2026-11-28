@@ -51,6 +51,64 @@ CREATE TABLE IF NOT EXISTS outcomes (
     recorded_at         TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_predictions_scenario ON predictions(scenario_id);
+
+-- ===================== V2 =====================
+-- Versioned experimental weight configurations (append-only by convention).
+CREATE TABLE IF NOT EXISTS weight_configs (
+    version     TEXT PRIMARY KEY,
+    config      TEXT NOT NULL,          -- JSON
+    source      TEXT NOT NULL,          -- default | manual | tuned
+    parent      TEXT,
+    status      TEXT NOT NULL,          -- active-eligible: default | manual | accepted ; or rejected
+    metrics     TEXT NOT NULL DEFAULT '{}', -- JSON: train/holdout Brier, split ids
+    created_at  TEXT NOT NULL
+);
+
+-- Sealed predictions: tamper-evident, append-only (triggers forbid UPDATE/DELETE).
+CREATE TABLE IF NOT EXISTS sealed_predictions (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind            TEXT NOT NULL,      -- forecast | self
+    category        TEXT NOT NULL,
+    title           TEXT NOT NULL,
+    blind           INTEGER NOT NULL DEFAULT 0,
+    payload         TEXT NOT NULL,      -- canonical JSON (sorted keys, compact)
+    nonce           TEXT NOT NULL,      -- 32 random bytes, hex
+    sealed_at       TEXT NOT NULL,      -- ISO 8601 UTC
+    expires_at      TEXT NOT NULL,      -- verification due
+    prev_hash       TEXT NOT NULL,      -- hash chain
+    hash            TEXT NOT NULL UNIQUE,
+    weights_version TEXT NOT NULL,
+    engine_version  TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS sealed_predictions_no_update BEFORE UPDATE ON sealed_predictions
+BEGIN SELECT RAISE(ABORT, 'sealed predictions are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS sealed_predictions_no_delete BEFORE DELETE ON sealed_predictions
+BEGIN SELECT RAISE(ABORT, 'sealed predictions are append-only'); END;
+
+CREATE TABLE IF NOT EXISTS sealed_outcomes (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    sealed_id    INTEGER NOT NULL UNIQUE REFERENCES sealed_predictions(id),
+    actual_key   TEXT NOT NULL,
+    notes        TEXT,
+    overlooked   TEXT NOT NULL DEFAULT '[]',
+    recorded_at  TEXT NOT NULL,
+    hash         TEXT NOT NULL          -- sha256 over outcome + the sealed hash
+);
+CREATE TRIGGER IF NOT EXISTS sealed_outcomes_no_update BEFORE UPDATE ON sealed_outcomes
+BEGIN SELECT RAISE(ABORT, 'outcomes are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS sealed_outcomes_no_delete BEFORE DELETE ON sealed_outcomes
+BEGIN SELECT RAISE(ABORT, 'outcomes are append-only'); END;
+
+-- Consent to legal screens (disclaimer, acceptable use).
+CREATE TABLE IF NOT EXISTS consents (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_id    TEXT NOT NULL,
+    document     TEXT NOT NULL,
+    version      TEXT NOT NULL,
+    sha256       TEXT NOT NULL,
+    accepted_at  TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_consents_client ON consents(client_id);
 CREATE INDEX IF NOT EXISTS idx_predictions_character ON predictions(character_id);
 """
 

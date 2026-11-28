@@ -79,3 +79,23 @@ Each saved prediction stores the full input snapshot (profile and scenario exact
 | GET | `/api/accuracy` | accuracy stats vs. baseline |
 
 Interactive docs at `/docs` when running.
+
+## V2 additions
+
+```
+React app (frontend/, Vite, served at /app)      Plain page (/) — Phase 1 + consent gate
+              \                                   /
+               FastAPI: /api/* (Phase 1)  +  /api/v2/*  +  /api/legal/*
+                                   |
+   v2/forecast.py ──> engines.py ──┬─ historical  (history.py: sequence similarity over seed cases)
+                                   ├─ sequential  (history.py: Markov chain, outcomes absorbing)
+                                   ├─ behavioral  (Phase 1 engines/behavior.py per character + profiles)
+                                   ├─ statistical (seed + app base rates)
+                                   └─ combined    (weights.py versioned config)
+   unknown detector · what-would-change · three outcomes
+   sealed.py (hash chain, append-only) ─> dashboard.py (Brier, calibration) ─> learning.py (held-out tuning)
+   tree.py (future tree) · selfpredict.py (blind mode) · legal.py (consent)
+```
+
+See `docs/DECISIONS.md` #14–28 for the reasoning behind each piece.
+

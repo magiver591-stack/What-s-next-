@@ -139,6 +139,14 @@ def score_action(
     if "social" in t.kind and ctx.others_present:
         add("environment:others_present", 0.2, "other people are present")
 
+    # V2: soft behavioral-profile nudge (unknown profile contributes nothing).
+    from ..v2.profiles import ACTION_AFFINITY, PHASE1_PROFILE_WEIGHT, affinity
+
+    prof = affinity(character.behavior_profile, ACTION_AFFINITY, t.key) * PHASE1_PROFILE_WEIGHT
+    if prof:
+        bp = character.behavior_profile
+        add("profile", prof, f"behavioral profile {bp.primary}" + (f"/{bp.secondary}" if bp.secondary != "unknown" else "") + " (soft, experimental)")
+
     # Weak skill match.
     skills = matching_items(character.skills, action_words)
     if skills:

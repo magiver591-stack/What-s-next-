@@ -2,30 +2,42 @@
 
 > **WHAT'S NEXT — Understand the pattern. Explore the possibilities. Anticipate the future.**
 
-What's Next is a behavioral prediction and interactive simulation platform. It answers one question:
+What's Next is an experimental predictive-intelligence lab. It studies recurring historical patterns, human behavior, present circumstances, and the **sequence of events** before an outcome — and, just as importantly, it **measures and improves its own accuracy**.
 
-**Based on everything we know about a subject and their circumstances, what is most likely to happen next?**
+It is **not** a chatbot wrapper. Predictions come from transparent, separately testable engines. An optional language model may only reword explanations; it never sets scores.
 
-It is **not** a chatbot wrapper. Predictions come from its own structured behavioral engine: character profiles, situation analysis, candidate actions, impossibility filtering, transparent likelihood scoring, a Chaos Index for sensitivity, and an Accuracy Lab that measures whether the engine beats chance. A language model is optional and may only help with wording; it never sets scores or rankings.
+**Predictions are possibilities, never guaranteed outcomes.** Every probability is labeled **experimental** (hand-set rules, a small seed sample, untested) or **measured** (observed in this app's own resolved outcomes, with n shown).
 
-Predictions are never presented as guaranteed outcomes, and probabilities are not yet statistically validated.
+> ⚠️ Read before use: [User Discretion Advised](DISCLAIMER.md) · [Zero-Tolerance Advisory — Harassment, Abuse and Misuse](ACCEPTABLE_USE.md). Both are shown verbatim as consent screens on first launch.
 
-## Status: Phase 1 prototype
+## Status — Version 2.0 MVP (branch `v2-mvp`)
 
-| Module | Status |
+| Feature | Status |
 |---|---|
-| Character Engine (profiles, 0–1 trait sliders, unknowns stay unknown) | ✅ |
-| Scenario Engine (situation, people, environment, constraints, 7 time horizons) | ✅ |
-| Behavioral / Probability Engine (rule-based, explained, ranked) | ✅ |
-| Chaos Index (sensitivity stub: Patterns → Pressure → Drift → Divergence) | ✅ stub |
-| Accuracy Lab (save, record outcome, Brier score vs uniform baseline, engine version) | ✅ |
-| Optional LLM narration layer (off by default) | ✅ |
-| Web UI (single page, served by the API) | ✅ |
-| Mirror Mode, Reverse Timeline, Alternate Futures, simulations… | Phase 2+ — see [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Phase 1: characters, scenarios, rule-based behavioral engine, Chaos Index, Accuracy Lab, plain web page | ✅ Functional (preserved) |
+| Four behavioral profiles (Driver / Influencer / Stabilizer / Analyzer + Unknown), primary + secondary, soft influence | ✅ Functional · influence is experimental |
+| Three outcomes (most probable / alternative / unexpected-but-plausible) with explanations | ✅ Functional · probabilities experimental |
+| Versioned, configurable experimental weights | ✅ Functional |
+| Sealed predictions (SHA-256 + nonce + timestamp + hash chain, append-only, tamper check, expiry, outcome verification) | ✅ Functional |
+| Calibration & Accuracy dashboard (totals, by category, by engine, Brier, reliability chart, trend) | ✅ Functional (needs real outcomes to mean anything) |
+| What would change this? (≤3 changes: real-world / new evidence / user action, recalculated) | ✅ Functional · experimental |
+| Unknown Variable Detector (missing variables, why, questions, confidence reduction, recalculation) | ✅ Functional · experimental |
+| Engine vs Engine (historical, behavioral, statistical, sequential, combined) scored separately | ✅ Functional |
+| History Loop (sequence matching over a small sourced seed set with contradictory cases) | ⚗️ Experimental — 24 seed cases, 2 categories |
+| Branching Future Tree (API + interactive SVG; sibling probabilities sum to 1) | ✅ Functional · probabilities experimental |
+| Predict Yourself with blind mode | ✅ Functional · experimental |
+| Continuous learning (outcome analysis; held-out, chronological weight tuning; versioned) | ✅ Functional · needs ≥10 resolved forecasts |
+| React + TypeScript (Vite) frontend, mobile-friendly | ✅ Functional |
+| Consent screens (disclaimer + acceptable use), stored locally and in the DB | ✅ Functional |
+| User accounts / authentication | ❌ Not built (single-user local app) |
 
-## Run it
+Details: [docs/ROADMAP.md](docs/ROADMAP.md).
 
-Requires Python 3.10+.
+## Install & run
+
+Requires **Python 3.10+** and (for the React app) **Node.js 20+**.
+
+### Backend (FastAPI)
 
 ```bash
 python -m venv .venv
@@ -34,21 +46,49 @@ pip install -r requirements-dev.txt
 uvicorn whats_next.main:app --reload
 ```
 
-Open http://127.0.0.1:8000 for the lab UI, or http://127.0.0.1:8000/docs for the interactive API.
+- Plain lab page (Phase 1 + consent screens): http://127.0.0.1:8000
+- Interactive API docs: http://127.0.0.1:8000/docs
 
-On first start the database (`whats_next.db`, SQLite) is created and seeded with three **fictional** test characters: Nova Reyes (impulsive risk-taker), Theo Marsh (careful planner), and Ash (deliberately sparse profile, to show how unknowns widen uncertainty). Set `WHATSNEXT_SEED=false` to skip.
+### Frontend (React + TypeScript, Vite)
 
-### Try it
+Development (hot reload, proxies `/api` to the backend on :8000):
 
-1. **Make a Prediction** → pick Nova and Theo → describe: *"Her manager publicly insults her work and says she can't handle the new contract"* → horizon *next 10 minutes* → run. Same situation, different people, different predictions.
-2. Switch the horizon to *long term* and watch uncertainty widen.
-3. **Accuracy Lab** → record what actually happened → see Brier score vs. a uniform guess.
+```bash
+cd frontend
+npm install
+npm run dev            # http://127.0.0.1:5173/app/
+```
+
+Production build served by FastAPI:
+
+```bash
+cd frontend && npm run build    # type-checks, writes frontend/dist
+# restart uvicorn, then open http://127.0.0.1:8000/app/
+```
+
+Screens: **Predict**, **Characters** (with profile selector), **Sealed**, **Future Tree**, **Accuracy**, **Predict Yourself**.
 
 ### Tests
 
 ```bash
-pytest
+pytest                         # backend
+cd frontend && npm run build   # frontend type-check + build
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs both on every push and pull request.
+
+## How a V2 forecast works
+
+1. You describe the situation, pick a **category** (business, conflict, interpersonal, general), and give the **ordered stages** that have happened so far.
+2. Four engines run independently over the same outcome space:
+   - **Historical (History Loop)** — compares your stage *sequence* to documented cases (longest-common-subsequence over case prefixes + recency), then a similarity-weighted vote. Contradicting cases are always shown.
+   - **Sequential timeline** — a Markov chain over stage transitions with outcomes as absorbing states.
+   - **Behavioral** — the original Phase 1 engine, per character, mapped to outcomes; behavioral profiles nudge softly.
+   - **Statistical** — base rates from the seed cases + this app's own resolved outcomes (labeled *measured* only at n ≥ 30 app outcomes).
+   Engines **abstain** when they have no evidence instead of inventing precision.
+3. The **combined** engine pools the active engines with versioned weights, applies only facts you *know*, widens uncertainty for unknowns, and reserves probability for "something not modeled".
+4. You get three outcomes with explanations, the engine comparison, unknown variables, and up to three changes that would move the prediction.
+5. **Seal** it. When the event happens, record the outcome; the dashboard scores every engine and the learning loop can re-tune weights on held-out outcomes.
 
 ## Configuration
 
@@ -58,45 +98,49 @@ All settings come from environment variables (see `.env.example`). Never commit 
 |---|---|---|
 | `WHATSNEXT_DB` | `whats_next.db` | SQLite file path |
 | `WHATSNEXT_SEED` | `true` | Seed fictional characters into an empty DB |
-| `WHATSNEXT_LLM_ENABLED` | `false` | Turn on the optional narration layer |
+| `WHATSNEXT_LLM_ENABLED` | `false` | Optional narration layer (Phase 1) |
 | `WHATSNEXT_LLM_API_KEY` | – | Read from env only |
 | `WHATSNEXT_LLM_BASE_URL` | OpenAI | Any OpenAI-compatible endpoint |
 | `WHATSNEXT_LLM_MODEL` | `gpt-4o-mini` | Model name |
+| `WHATSNEXT_API` | `http://127.0.0.1:8000` | Frontend dev-server proxy target |
 
 ## Project layout
 
 ```
+DISCLAIMER.md, ACCEPTABLE_USE.md   legal notices (served verbatim as consent screens)
 whats_next/
-  main.py            FastAPI app + routes
-  schemas.py         Pydantic models (unknown = null, never guessed)
-  db.py              SQLite schema and access
-  config.py          env settings, ENGINE_VERSION
-  llm.py             optional pluggable LLM (disabled by default)
-  seed.py            fictional sample characters
-  engines/
-    character.py     Character Engine
-    scenario.py      Scenario Engine + horizon uncertainty model
-    actions.py       candidate action library (hand-set priors)
-    behavior.py      Behavioral / Probability Engine
-    chaos.py         Chaos Index (stub)
-    accuracy.py      Accuracy Lab
-  static/index.html  single-page UI
-tests/               pytest suite
-docs/                architecture, roadmap, decisions, schema
+  main.py              FastAPI app (Phase 1 routes + V2 router + /app static)
+  schemas.py, db.py    models and SQLite schema (V2 tables appended)
+  engines/             Phase 1 engines (preserved; behavioral engine reused by V2)
+  v2/
+    profiles.py        behavioral profiles
+    categories.py      outcome spaces, stage vocabularies, unknown variables
+    history.py         History Loop: sequence similarity + Markov sequence model
+    data/history_seed.json   small, sourced seed dataset (with contradictory cases)
+    engines.py         historical / sequential / behavioral / statistical / combined
+    forecast.py        three outcomes, unknown detector, what-would-change
+    sealed.py          sealed predictions (hash, nonce, chain, verify)
+    dashboard.py       accuracy & calibration
+    tree.py            branching future tree
+    selfpredict.py     Predict Yourself
+    learning.py        outcome analysis + held-out weight tuning
+    weights.py         versioned experimental weights
+    legal.py           consent documents & acceptance records
+    api.py             /api/v2/* and /api/legal/*
+  static/index.html    Phase 1 plain page (now behind the consent screens)
+frontend/              React + TypeScript (Vite) app
+tests/                 pytest suite
+docs/                  architecture, roadmap, decisions, schema
 ```
 
-## Docs
+## Ethics, privacy, and honesty
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Decisions log](docs/DECISIONS.md)
-- [Database schema](docs/SCHEMA.md)
-
-## Ethics and privacy
-
-- Profiles are for yourself, fictional characters, historical figures, or people who consent.
-- Unknown information stays unknown. The engine reports it as missing instead of inventing it.
-- Development uses fictional characters and synthetic scenarios only.
-- The engine learns only from outcomes the user confirms and chooses to apply, never from mere agreement.
+- Use profiles for yourself, fictional or historical people, or people who consent. Misuse to harass, stalk, or target anyone is prohibited ([ACCEPTABLE_USE.md](ACCEPTABLE_USE.md)).
+- Predictions about people are **inferences, not facts** about their intentions or guilt.
+- Unknown stays unknown: it widens uncertainty and is listed as a question, never silently filled in.
+- Behavioral profiles are inspired by DISC, which is **not** a scientifically validated predictor; they only nudge scores softly.
+- The History Loop seed set is **small and not representative**. Every case has a public source; stage tags are an editorial simplification.
+- Sealed predictions are append-only. Wrong predictions are never edited or deleted.
+- Data is stored locally in SQLite. There are no accounts and no telemetry.
 
 This repository is private. Do not publish, deploy, or add services without the project owner's permission.
