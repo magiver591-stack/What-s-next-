@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's Next — Prediction Lab</title>
+<style>
+  :root {
+    --bg: #05070d; --panel: #0c111c; --panel2: #111827; --line: #1f2a3d;
+    --text: #dbe4f3; --muted: #7d8aa3; --cyan: #38e1ff; --violet: #a67bff; --amber: #ffb547; --red: #ff5d73; --green: #3ee8a0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Inter", system-ui, -apple-system, Segoe UI, sans-serif; color: var(--text);
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(166,123,255,.15), transparent 60%),
+                radial-gradient(900px 500px at -10% 10%, rgba(56,225,255,.10), transparent 60%), var(--bg);
+    min-height: 100vh;
+  }
+  header { padding: 28px 32px 8px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: .18em; text-transform: uppercase;
+       background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { color: var(--muted); font-size: 13px; letter-spacing: .08em; }
+  nav { display: flex; gap: 6px; padding: 12px 32px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  nav button { background: transparent; border: 1px solid var(--line); color: var(--muted); padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 13px; letter-spacing: .06em; }
+  nav button.active { color: var(--bg); background: linear-gradient(90deg, var(--cyan), var(--violet)); border-color: transparent; font-weight: 600; }
+  main { padding: 24px 32px 60px; max-width: 1200px; }
+  section { display: none; } section.active { display: block; }
+  .grid { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 24px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } header, nav, main { padding-left: 16px; padding-right: 16px; } }
+  .card { background: linear-gradient(180deg, var(--panel), var(--panel2)); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; letter-spacing: .04em; }
+  input[type=text], input[type=number], textarea, select {
+    width: 100%; background: #070b14; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 9px 10px; font: inherit; font-size: 14px;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(56,225,255,.15); }
+  .btn { margin-top: 14px; background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #050812; border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; letter-spacing: .06em; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 12px; cursor: pointer; user-select: none; color: var(--muted); }
+  .chip.on { border-color: var(--cyan); color: var(--cyan); background: rgba(56,225,255,.08); }
+  .slider { display: grid; grid-template-columns: 140px 1fr 54px; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+  .slider input[type=range] { width: 100%; accent-color: var(--cyan); }
+  .slider .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
+  .slider .val.unknown { color: #4b5770; font-style: italic; }
+  .slider button { grid-column: 3; }
+  .pred { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 8px 0; background: rgba(7,11,20,.6); }
+  .bar { height: 6px; background: #121a2b; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+  .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .pct { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--cyan); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .small { font-size: 12px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); }
+  .pill.low { color: var(--red); border-color: rgba(255,93,115,.4); } .pill.moderate { color: var(--amber); border-color: rgba(255,181,71,.4); } .pill.higher { color: var(--green); border-color: rgba(62,232,160,.4); }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-top: 6px; }
+  ul { margin: 6px 0; padding-left: 18px; } li { margin: 2px 0; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; } td, th { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; } th { color: var(--muted); font-weight: 500; }
+  .stat { display: inline-block; margin-right: 24px; } .stat b { display: block; font-size: 22px; color: var(--cyan); }
+  .err { color: var(--red); font-size: 13px; margin-top: 8px; }
+  .disclaimer { font-size: 11px; color: var(--muted); margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>What's Next</h1>
+  <span class="tag">Understand the pattern · Explore the possibilities · Anticipate the future</span>
+  <span class="tag" id="engine"></span>
+</header>
+<nav>
+  <button data-tab="predict" class="active">Make a Prediction</button>
+  <button data-tab="characters">Character Laboratory</button>
+  <button data-tab="lab">Accuracy Lab</button>
+</nav>
+<main>
+  <!-- PREDICT -->
+  <section id="predict" class="active">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>Scenario</h2>
+          <label>Who is involved?</label>
+          <div class="chips" id="pickChars"></div>
+          <label for="desc">What is happening?</label>
+          <textarea id="desc" placeholder="e.g. Her manager publicly doubts she can handle a new contract, right before a deadline."></textarea>
+          <label for="horizon">Time horizon</label>
+          <select id="horizon"></select>
+          <label for="setting">Setting</label>
+          <input type="text" id="setting" placeholder="e.g. open-plan office">
+          <label>Public or private?</label>
+          <select id="public"><option value="">Unknown</option><option value="true">Public</option><option value="false">Private</option></select>
+          <label for="stressors">Stressors (comma separated)</label>
+          <input type="text" id="stressors" placeholder="deadline pressure, low on cash">
+          <label for="others">Other people present without a profile (comma separated)</label>
+          <input type="text" id="others" placeholder="manager, two coworkers">
+          <label>Hard constraints</label>
+          <div class="chips" id="constraints"></div>
+          <label for="custom">Your own candidate actions (one per line, optional)</label>
+          <textarea id="custom" placeholder="Ask for a transfer to another team"></textarea>
+          <label><input type="checkbox" id="history"> Connect confirmed past outcomes (off = fresh session)</label>
+          <label><input type="checkbox" id="save" checked> Save to Accuracy Lab</label>
+          <button class="btn" id="run">Calculate what's next</button>
+          <div class="err" id="predErr"></div>
+        </div>
+      </div>
+      <div id="results"><div class="card"><h2>Predictions</h2><p class="muted">Pick characters, describe a situation, and run the engine. Every ranking comes with its reasons, what is unknown, and how fragile it is.</p></div></div>
+    </div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section id="characters">
+    <div class="grid">
+      <div class="card">
+        <h2 id="formTitle">New character</h2>
+        <input type="hidden" id="cid">
+        <label>Name or nickname</label><input type="text" id="cname">
+        <label>Type</label>
+        <select id="ckind"><option value="fictional">Fictional</option><option value="self">Myself</option><option value="historical">Historical figure</option><option value="consenting_person">Someone I know (with consent)</option></select>
+        <label>Age</label><input type="number" id="cage" min="0" max="150">
+        <label>Occupation</label><input type="text" id="cocc">
+        <label>Background</label><textarea id="cbg"></textarea>
+        <label>Traits — leave a slider "unknown" rather than guessing</label>
+        <div id="traitSliders"></div>
+        <label>Current resources</label>
+        <div id="resSliders"></div>
+        <div id="listFields"></div>
+        <button class="btn" id="saveChar">Save character</button>
+        <button class="btn ghost" id="resetChar">Clear</button>
+        <div class="err" id="charErr"></div>
+      </div>
+      <div class="card">
+        <h2>Character roster</h2>
+        <div id="roster"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section id="lab">
+    <div class="card"><h2>Engine accuracy</h2><div id="stats"></div></div>
+    <div class="card"><h2>Saved predictions</h2><div id="saved"></div></div>
+  </section>
+</main>
+
+<script>
+const LISTS = ["habits","goals","fears","values","triggers","skills","known_patterns","previous_decisions","strengths","weaknesses"];
+let META = null, CHARS = [], picked = new Set(), cons = new Set();
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pretty = s => s.replace(/_/g, " ");
+const csv = s => s.split(",").map(x => x.trim()).filter(Boolean);
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+  if (r.status === 204) return null;
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail || body));
+  return body;
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === b.dataset.tab));
+  if (b.dataset.tab === "lab") loadLab();
+});
+
+function slider(container, name) {
+  const row = document.createElement("div");
+  row.className = "slider";
+  row.innerHTML = `<span>${pretty(name)}</span><input type="range" min="0" max="1" step="0.05" value="0.5" data-name="${name}" data-known="0"><span class="val unknown">unknown</span>`;
+  const input = row.querySelector("input"), val = row.querySelector(".val");
+  input.oninput = () => { input.dataset.known = "1"; val.textContent = (+input.value).toFixed(2); val.classList.remove("unknown"); };
+  val.title = "click to set back to unknown"; val.style.cursor = "pointer";
+  val.onclick = () => { input.dataset.known = "0"; input.value = 0.5; val.textContent = "unknown"; val.classList.add("unknown"); };
+  container.appendChild(row);
+}
+function setSlider(container, name, v) {
+  const input = container.querySelector(`input[data-name="${name}"]`), val = input.nextElementSibling;
+  if (v === null || v === undefined) { input.dataset.known = "0"; input.value = 0.5; val.textContent = "unknown"; val.classList.add("unknown"); }
+  else { input.dataset.known = "1"; input.value = v; val.textContent = (+v).toFixed(2); val.classList.remove("unknown"); }
+}
+function readSliders(container) {
+  const out = {};
+  container.querySelectorAll("input[type=range]").forEach(i => out[i.dataset.name] = i.dataset.known === "1" ? +i.value : null);
+  return out;
+}
+
+async function init() {
+  META = await api("/api/meta");
+  $("engine").textContent = `engine ${META.engine_version}` + (META.llm.enabled ? " · LLM narration on" : " · rule engine only");
+  META.horizons.forEach(h => $("horizon").insertAdjacentHTML("beforeend", `<option value="${h}" ${h === "next_hour" ? "selected" : ""}>${pretty(h)}</option>`));
+  META.constraints.forEach(c => {
+    const el = document.createElement("span"); el.className = "chip"; el.textContent = pretty(c);
+    el.onclick = () => { cons.has(c) ? cons.delete(c) : cons.add(c); el.classList.toggle("on"); };
+    $("constraints").appendChild(el);
+  });
+  META.traits.forEach(t => slider($("traitSliders"), t));
+  META.resources.forEach(r => slider($("resSliders"), r));
+  LISTS.forEach(f => $("listFields").insertAdjacentHTML("beforeend", `<label>${pretty(f)} (comma separated)</label><input type="text" id="l_${f}">`));
+  await loadChars();
+}
+
+async function loadChars() {
+  CHARS = await api("/api/characters");
+  $("pickChars").innerHTML = "";
+  CHARS.forEach(c => {
+    const el = document.createElement("span"); el.className = "chip" + (picked.has(c.id) ? " on" : ""); el.textContent = c.name;
+    el.onclick = () => { picked.has(c.id) ? picked.delete(c.id) : picked.add(c.id); el.classList.toggle("on"); };
+    $("pickChars").appendChild(el);
+  });
+  $("roster").innerHTML = CHARS.length ? CHARS.map(c => `
+    <div class="pred"><div class="row"><b>${esc(c.name)}</b><span class="muted small">${esc(pretty(c.kind))}${c.age ? " · " + c.age : ""}</span></div>
+    <div class="muted small">${esc(c.occupation || "")}</div>
+    <div class="bar"><div style="width:${Math.round(c.completeness * 100)}%"></div></div>
+    <div class="muted small">profile known: ${Math.round(c.completeness * 100)}% · confirmed outcomes: ${c.outcome_history.length}</div>
+    <button class="btn ghost" onclick="editChar(${c.id})">Edit</button> <button class="btn ghost" onclick="delChar(${c.id})">Delete</button></div>`).join("")
+    : `<p class="muted">No characters yet.</p>`;
+}
+
+function resetForm() {
+  $("formTitle").textContent = "New character"; $("cid").value = "";
+  ["cname","cage","cocc","cbg"].forEach(i => $(i).value = ""); $("ckind").value = "fictional";
+  META.traits.forEach(t => setSlider($("traitSliders"), t, null));
+  META.resources.forEach(r => setSlider($("resSliders"), r, null));
+  LISTS.forEach(f => $("l_" + f).value = "");
+}
+window.editChar = id => {
+  const c = CHARS.find(x => x.id === id); if (!c) return;
+  $("formTitle").textContent = "Edit " + c.name; $("cid").value = c.id;
+  $("cname").value = c.name; $("ckind").value = c.kind; $("cage").value = c.age ?? ""; $("cocc").value = c.occupation ?? ""; $("cbg").value = c.background ?? "";
+  META.traits.forEach(t => setSlider($("traitSliders"), t, c.traits[t]));
+  META.resources.forEach(r => setSlider($("resSliders"), r, c.resources[r]));
+  LISTS.forEach(f => $("l_" + f).value = (c[f] || []).join(", "));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+window.delChar = async id => { if (!confirm("Delete this character?")) return; await api(`/api/characters/${id}`, { method: "DELETE" }); picked.delete(id); loadChars(); };
+$("resetChar").onclick = resetForm;
+$("saveChar").onclick = async () => {
+  $("charErr").textContent = "";
+  const body = { name: $("cname").value.trim(), kind: $("ckind").value, age: $("cage").value ? +$("cage").value : null,
+    occupation: $("cocc").value || null, background: $("cbg").value || null,
+    traits: readSliders($("traitSliders")), resources: readSliders($("resSliders")) };
+  LISTS.forEach(f => body[f] = csv($("l_" + f).value));
+  const id = $("cid").value;
+  try { await api(id ? `/api/characters/${id}` : "/api/characters", { method: id ? "PUT" : "POST", body: JSON.stringify(body) }); resetForm(); loadChars(); }
+  catch (e) { $("charErr").textContent = e.message; }
+};
+
+$("run").onclick = async () => {
+  $("predErr").textContent = "";
+  const body = {
+    description: $("desc").value.trim(), character_ids: [...picked], horizon: $("horizon").value,
+    other_people: csv($("others").value),
+    environment: { setting: $("setting").value || null, public: $("public").value === "" ? null : $("public").value === "true",
+                   constraints: [...cons], stressors: csv($("stressors").value) },
+    custom_actions: $("custom").value.split("\n").map(s => s.trim()).filter(s => s.length > 1).map(label => ({ label })),
+    connect_history: $("history").checked, save: $("save").checked,
+  };
+  if (!body.character_ids.length) { $("predErr").textContent = "Pick at least one character."; return; }
+  try { renderResults(await api("/api/predict", { method: "POST", body: JSON.stringify(body) })); }
+  catch (e) { $("predErr").textContent = e.message; }
+};
+
+function renderResults(res) {
+  $("results").innerHTML = (res.llm_commentary ? `<div class="card"><h2>Narration</h2><p>${esc(res.llm_commentary)}</p></div>` : "") +
+  res.predictions.map(p => `
+    <div class="card">
+      <div class="row"><h2>${esc(p.character_name)} · ${pretty(p.horizon)}</h2><span class="pill ${p.confidence}">${p.confidence} confidence</span></div>
+      <div class="muted small">Chaos index <b>${p.chaos.index.toFixed(2)}</b> — ${p.chaos.stage}. ${esc(p.chaos.note)}${p.chaos.sensitive_to.length ? " Most sensitive to: " + p.chaos.sensitive_to.slice(0, 3).map(pretty).join(", ") + "." : ""}</div>
+      ${p.ranked.map((r, i) => `
+        <div class="pred">
+          <div class="row"><span>${i + 1}. ${esc(r.label)}</span><span class="pct">${(r.probability * 100).toFixed(1)}%</span></div>
+          <div class="bar"><div style="width:${Math.min(100, r.probability * 100 * 2)}%"></div></div>
+          <div class="muted small">${esc(r.explanation)}</div>
+          <details><summary>score ${r.score.toFixed(2)} · ${r.factors.length} factors</summary><ul>${r.factors.map(f => `<li>${f.contribution > 0 ? "+" : ""}${f.contribution.toFixed(2)} — ${esc(f.detail)}</li>`).join("")}</ul></details>
+        </div>`).join("")}
+      <div class="pred"><div class="row"><span>Something the engine did not model</span><span class="pct">${(p.unforeseen_probability * 100).toFixed(1)}%</span></div></div>
+      ${p.removed.length ? `<details><summary>${p.removed.length} impossible option(s) removed</summary><ul>${p.removed.map(r => `<li>${esc(r.label)} — ${esc(r.reason)}</li>`).join("")}</ul></details>` : ""}
+      <details><summary>Missing information (${p.missing_information.length})</summary><ul>${p.missing_information.map(m => `<li>${esc(m)}</li>`).join("")}</ul></details>
+      <details><summary>Unpredictable variables</summary><ul>${p.unpredictable_variables.map(m => `<li>${esc(m)}</li>`).join("")}</ul></details>
+      ${p.prediction_id ? `<div class="muted small">Saved to Accuracy Lab as #${p.prediction_id}.</div>` : ""}
+      <div class="disclaimer">${esc(p.disclaimer)}</div>
+    </div>`).join("");
+}
+
+async function loadLab() {
+  const [s, preds] = await Promise.all([api("/api/accuracy"), api("/api/predictions")]);
+  const fmt = v => v === null || v === undefined ? "—" : v;
+  $("stats").innerHTML = `
+    <span class="stat"><b>${s.saved_predictions}</b><span class="muted small">saved</span></span>
+    <span class="stat"><b>${s.resolved}</b><span class="muted small">resolved</span></span>
+    <span class="stat"><b>${s.top1_accuracy === null ? "—" : Math.round(s.top1_accuracy * 100) + "%"}</b><span class="muted small">top-1 hit rate</span></span>
+    <span class="stat"><b>${fmt(s.mean_brier)}</b><span class="muted small">Brier (lower is better)</span></span>
+    <span class="stat"><b>${fmt(s.mean_baseline_brier)}</b><span class="muted small">uniform baseline</span></span>
+    <span class="stat"><b>${fmt(s.skill_vs_uniform)}</b><span class="muted small">skill vs chance</span></span>
+    <p class="muted small">${esc(s.note)}</p>`;
+  $("saved").innerHTML = preds.length ? `<table><tr><th>#</th><th>Character</th><th>Horizon</th><th>Top prediction</th><th>Outcome</th></tr>` +
+    preds.map(p => {
+      const top = p.output.ranked[0];
+      const opts = p.output.ranked.map(r => `<option value="${r.key}">${esc(r.label)}</option>`).join("") + `<option value="unforeseen">Something else (not modeled)</option>`;
+      const out = p.outcome
+        ? `${p.outcome.top1_hit ? "✓ hit" : "✗ miss"} · Brier ${p.outcome.brier} vs ${p.outcome.baseline_brier}<div class="muted small">${esc(p.outcome.actual_key)}</div>`
+        : `<select id="o_${p.id}">${opts}</select><label class="small"><input type="checkbox" id="a_${p.id}"> learn from this (apply to profile)</label>
+           <input type="text" id="x_${p.id}" placeholder="what was overlooked? (comma separated)"><button class="btn ghost" onclick="record(${p.id})">Record outcome</button>`;
+      return `<tr><td>${p.id}</td><td>${esc(p.character_name)}</td><td>${pretty(p.horizon)}</td><td>${top ? esc(top.label) + ` (${(top.probability * 100).toFixed(0)}%)` : "—"}<div class="muted small">${esc(p.input_snapshot.scenario.description).slice(0, 120)}</div></td><td>${out}</td></tr>`;
+    }).join("") + `</table>` : `<p class="muted">No saved predictions yet.</p>`;
+}
+window.record = async id => {
+  try {
+    await api(`/api/predictions/${id}/outcome`, { method: "POST", body: JSON.stringify({
+      actual_key: $("o_" + id).value, apply_to_profile: $("a_" + id).checked, overlooked: csv($("x_" + id).value) }) });
+    loadLab(); loadChars();
+  } catch (e) { alert(e.message); }
+};
+
+init().catch(e => { document.body.insertAdjacentHTML("beforeend", `<p class="err" style="padding:32px">Could not reach the API: ${esc(e.message)}</p>`); });
+</script>
+</body>
+</html>
